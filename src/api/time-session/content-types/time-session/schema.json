@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "time_sessions",
+  "info": {
+    "singularName": "time-session",
+    "pluralName": "time-sessions",
+    "displayName": "TimeSessions"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "duration": {
+      "type": "integer"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "work ,",
+        "break"
+      ]
+    },
+    "user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "time_session"
+    }
+  }
+}
